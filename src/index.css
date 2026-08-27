@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-deep: #000000;
+    --color-bg-dark: #07080b;
+    --color-electric-blue: #00F0FF;
+    --color-bright-yellow: #FFE600;
+  }
+
+  body {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Neon Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050507;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00f0ff;
+    box-shadow: 0 0 10px #00f0ff;
+  }
+}
+
+/* Futuristic Neon & Glassmorphism Utility Classes */
+@layer components {
+  .neon-card {
+    background: linear-gradient(145deg, #0d0f15 0%, #07080b 100%);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 12px rgba(0, 240, 255, 0.15);
+    border-radius: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .neon-card:hover {
+    border-color: rgba(0, 240, 255, 0.85);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 240, 255, 0.45);
+    transform: translateY(-4px);
+  }
+
+  .neon-card-yellow-hover:hover {
+    border-color: #FFE600;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 230, 0, 0.4);
+  }
+
+  .btn-yellow {
+    background-color: #FFE600;
+    color: #000000;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 0.75rem 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px rgba(255, 230, 0, 0.35);
+  }
+
+  .btn-yellow:hover {
+    background-color: #FFD600;
+    box-shadow: 0 0 25px rgba(255, 230, 0, 0.65), 0 0 5px rgba(255, 230, 0, 0.9);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-yellow:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-secondary-blue {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-weight: 600;
+    border: 1px solid #00F0FF;
+    border-radius: 9999px;
+    padding: 0.75rem 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+  }
+
+  .btn-secondary-blue:hover {
+    background-color: rgba(0, 240, 255, 0.12);
+    border-color: #00F0FF;
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.55);
+    color: #00F0FF;
+    transform: translateY(-2px);
+  }
+
+  .neon-border {
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  }
+
+  .neon-border-active {
+    border: 1px solid #00F0FF;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+  }
+
+  .glass-dark {
+    background: rgba(10, 11, 15, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-card {
+    background: rgba(15, 17, 23, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  }
+
+  .text-glow-yellow {
+    text-shadow: 0 0 12px rgba(255, 230, 0, 0.7);
+  }
+
+  .cyber-grid-bg {
+    background-image: radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* Animations */
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.scanline-effect {
+  position: relative;
+  overflow: hidden;
+}
+.scanline-effect::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.8), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}
